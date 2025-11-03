@@ -6,20 +6,6 @@
 
 ---
 
-## Objective
-
-The objective of this laboratory is to **set up a Proxmox VE cluster** composed of two hypervisors, then **configure a SAN (Storage Area Network)** using the iSCSI protocol and a shared LVM logical volume.
-
-### What you will accomplish
-
-**Cluster of 2 Proxmox hypervisors** for centralized management  
-**VM migration without interruption** between nodes  
-**Shared storage via iSCSI** for optimal performance  
-**Dedicated networks** (management, SAN, migration, VMs)  
-**Foundation for High Availability (HA)** in production
-
----
-
 ## Theoretical Introduction
 
 ### What is a cluster?
