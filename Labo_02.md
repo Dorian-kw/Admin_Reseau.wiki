@@ -4,9 +4,6 @@
 <hr>
 <p><strong>Auteurs :</strong> <em>Noah Rogier, Emmanuel Narscisi, KWIZERA Doriane et NZEYIMANA Akbar </em><br>
 <strong>Groupe :</strong> 06<br>
-<strong>Date de rédaction :</strong> <em>[Date de début] - [Date de fin]</em><br>
-<strong>Dernière mise à jour :</strong> <em>[Date]</em><br>
-<strong>Version :</strong> 1.0</p>
 <hr>
 <h2>Table des matières</h2>
 <ul>
