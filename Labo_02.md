@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Labo 02 - Clustering et SAN</h1>
 <hr>
-<p><strong>Auteurs :</strong> <em>Noah Rogier, Emmanuel Narsici, KWIZERA Dorian </em><br>
+<p><strong>Auteurs :</strong> <em>Noah Rogier, Emmanuel Narscisi, KWIZERA Doriane et NZEYIMANA Akbar </em><br>
 <strong>Groupe :</strong> 06<br>
 <strong>Date de rédaction :</strong> <em>[Date de début] - [Date de fin]</em><br>
 <strong>Dernière mise à jour :</strong> <em>[Date]</em><br>
