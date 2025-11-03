@@ -6,23 +6,6 @@
 
 ---
 
-## Table of Contents
-
-- [[Objective](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#objective)](#objective)
-- [[Theoretical Introduction](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#theoretical-introduction)](#theoretical-introduction)
-- [[Prerequisites](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#prerequisites)](#prerequisites)
-- [[Network Architecture](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#network-architecture)](#network-architecture)
-- [[1. Second Proxmox Installation](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#1-second-proxmox-installation)](#1-second-proxmox-installation)
-- [[2. Network Configuration](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#2-network-configuration)](#2-network-configuration)
-- [[3. Cluster Creation](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#3-cluster-creation)](#3-cluster-creation)
-- [[4. SAN Configuration](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#4-san-configuration)](#4-san-configuration)
-- [[5. Validation](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#5-validation)](#5-validation)
-- [[6. Troubleshooting](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#6-troubleshooting)](#6-troubleshooting)
-- [[Bibliography](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#bibliography)](#bibliography)
-- [[Glossary](https://claude.ai/chat/3e83e0bd-6b75-4fac-b947-476325e325f5#glossary)](#glossary)
-
----
-
 ## Objective
 
 The objective of this laboratory is to **set up a Proxmox VE cluster** composed of two hypervisors, then **configure a SAN (Storage Area Network)** using the iSCSI protocol and a shared LVM logical volume.
