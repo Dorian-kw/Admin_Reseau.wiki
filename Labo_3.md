@@ -188,42 +188,6 @@ company.local
 
 ---
 
-## Prerequisites
-
-### Hardware Requirements
-
-- **Windows Server VM** (2016, 2019, or 2022)
-  - 2 vCPUs minimum
-  - 4GB RAM minimum (8GB recommended)
-  - 60GB disk space
-  - Static IP address configured
-  
-- **Windows 10/11 Client VM** for domain joining
-  - 2 vCPUs
-  - 4GB RAM
-  - 40GB disk space
-
-### Network Configuration
-
-| Element | Value (Group 06) |
-|---------|------------------|
-| **Domain Controller** | 10.6.0.10/24 |
-| **Domain Name** | `stu06.lab.ephec.local` |
-| **NetBIOS Name** | `STU06` |
-| **DNS Server** | 10.6.0.10 (DC itself) |
-| **Gateway** | 10.6.0.254 (pfSense) |
-| **VLAN** | 60 (stuVmNet) |
-
-### Pre-installation Checklist
-
-- [ ] Windows Server VM created and started
-- [ ] Static IP configured (10.6.0.10)
-- [ ] Server renamed before DC promotion
-- [ ] Network connectivity tested (ping gateway)
-- [ ] Time and date correctly configured
-- [ ] Windows updates installed (recommended)
-
----
 
 ## 1. Domain Controller Installation
 
