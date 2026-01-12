@@ -67,6 +67,8 @@ We verified the new topology using the command line:
 > * RID: `AD-Backup.groupe6.lab`
 > * Infrastructure: `AD-Backup.groupe6.lab`
 
+![1](https://github.com/user-attachments/assets/518aa660-0f48-4fed-bc5a-88389e386fb0)
+
 ---
 
 ## 4. Theoretical Analysis
