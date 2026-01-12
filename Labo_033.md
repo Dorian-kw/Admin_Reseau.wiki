@@ -37,7 +37,7 @@ Nous avons créé une structure hiérarchique propre :
 * `Lab-Groups`
 * `Lab-Computers`
 
-**[INSÉRER SCREENSHOT ICI : Vue de l'arborescence à gauche avec tes 3 OUs]**
+![Capture d’écran 2026-01-12 181327](<img width="863" height="604" alt="image" src="https://github.com/user-attachments/assets/76de3fce-44ac-4aed-88be-de235b9596fe" />)
 
 ### 3.2 Création des objets
 1.  Création de l'utilisateur **Dorian** dans `Lab-Users`.
