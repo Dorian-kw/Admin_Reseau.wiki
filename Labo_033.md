@@ -24,9 +24,10 @@ Nous avons installé les rôles **AD DS** (Active Directory Domain Services) et 
 2.  Définition du mot de passe DSRM.
 3.  Vérification post-installation via la commande : `dcdiag`.
 
-![Capture d’écran 2026-01-12 181212](https://github.com/user-attachments/assets/c39ea45a-aa5d-4ce2-bfe4-ce0ac9da87e8)
+![1](https://github.com/user-attachments/assets/3b5a50b4-2660-43df-b807-24c1a8f49405)
 
 ---
+
 
 ## 3. Structure Organisationnelle (ADUC)
 Dans la console **Active Directory Users and Computers**, nous avons structuré le domaine avec des **Unités d'Organisation (OU)** pour éviter de laisser les objets en vrac.
@@ -37,14 +38,15 @@ Nous avons créé une structure hiérarchique propre :
 * `Lab-Groups`
 * `Lab-Computers`
 
-![Capture d’écran 2026-01-12 181327](<img width="863" height="604" alt="image" src="https://github.com/user-attachments/assets/76de3fce-44ac-4aed-88be-de235b9596fe" />)
+![2](https://github.com/user-attachments/assets/e81b718d-3e75-4f2b-b4fa-e32643dd6fea)
 
 ### 3.2 Création des objets
 1.  Création de l'utilisateur **Dorian** dans `Lab-Users`.
 2.  Création du groupe de sécurité **Students** dans `Lab-Groups`.
 3.  Ajout de l'utilisateur Dorian au groupe Students.
 
-**[INSÉRER SCREENSHOT ICI : Propriétés du groupe Students montrant Dorian comme membre]**
+![3](https://github.com/user-attachments/assets/f5c5c8be-cb83-4222-be05-91cb20e27189)
+
 
 ---
 
@@ -55,7 +57,8 @@ Sur la machine cliente (`Client-01`), nous avons configuré le DNS primaire sur 
 * **Authentification :** Administrateur du domaine.
 * **Résultat :** Message de succès *"Welcome to the groupe6.lab domain"*.
 
-**[INSÉRER SCREENSHOT ICI : Message de bienvenue ou fenêtre Système montrant le domaine]**
+![4](https://github.com/user-attachments/assets/fbf9c84e-61d8-45b7-9c45-f52372bf566c)
+
 
 ---
 
@@ -64,7 +67,7 @@ Une fois le PC joint au domaine, il apparaît par défaut dans le dossier *Compu
 
 * **Action :** Move `Client-01` vers l'OU `Lab-Computers`.
 
-**[INSÉRER SCREENSHOT ICI : Le PC Client-01 visible DANS l'OU Lab-Computers]**
+![5](https://github.com/user-attachments/assets/9c122595-136e-4f86-bcd1-72e66c10281f)
 
 ---
 
@@ -77,7 +80,8 @@ Configuration réalisée via la console **Group Policy Management**.
 * **Chemin :** `Computer Config > Policies > Windows Settings > Security Settings > Account Policies > Password Policy`.
 * **Paramètre :** *Password must meet complexity requirements* → **Enabled**.
 
-**[INSÉRER SCREENSHOT ICI : La fenêtre de la GPO montrant "Enabled"]**
+![6](https://github.com/user-attachments/assets/497faeb7-88d1-4740-9234-5385190a7926)
+
 
 ### 6.2 Configuration NTP (Synchronisation de l'heure)
 *Objectif : Que les machines se synchronisent sur un serveur de temps fiable.*
@@ -87,7 +91,7 @@ Configuration réalisée via la console **Group Policy Management**.
     1.  *Enable Windows NTP Client*
     2.  *Configure Windows NTP Client* (Server: `pool.ntp.org`, Type: `NTP`).
 
-**[INSÉRER SCREENSHOT ICI : La fenêtre de configuration NTP]**
+![7](https://github.com/user-attachments/assets/1ed33589-e872-4524-b16a-1110435860e8)
 
 ### 6.3 Accès RDP pour les Étudiants
 *Objectif : Autoriser le groupe "Students" à se connecter à distance sur les PC du labo.*
@@ -95,7 +99,8 @@ Configuration réalisée via la console **Group Policy Management**.
 * **Chemin :** `Computer Config > Policies > Windows Settings > Security Settings > Restricted Groups`.
 * **Configuration :** Ajout du groupe `Remote Desktop Users` avec comme membre `groupe6\Students`.
 
-**[INSÉRER SCREENSHOT ICI : Fenêtre "Restricted Groups" montrant Students dans Remote Desktop Users]**
+
+![8](https://github.com/user-attachments/assets/fc2b9cd8-5403-4960-b8d4-80bc377eb445)
 
 ---
 
@@ -103,11 +108,13 @@ Configuration réalisée via la console **Group Policy Management**.
 Nous avons redémarré le client et testé l'ouverture de session avec l'utilisateur créé (`dorian@groupe6.lab`).
 Commande de mise à jour des GPO sur le client : `gpupdate /force`.
 
-**[INSÉRER SCREENSHOT ICI : L'écran de bureau de la session ouverte avec Dorian]**
+![9](https://github.com/user-attachments/assets/e4837900-1b4c-4971-b5a4-f227f9765648)
+
+![9 1](https://github.com/user-attachments/assets/91779d17-e280-41e1-ac35-dfc378364514)
 
 ---
 
-## Réponses aux questions théoriques
+## Questions théoriques
 
 **1. Que signifie l'acronyme FSMO ?**
 FSMO signifie *Flexible Single Master Operations*. Ce sont 5 rôles uniques attribués aux contrôleurs de domaine pour gérer des tâches critiques qui ne peuvent pas être dupliquées (comme la gestion du schéma ou l'unicité des identifiants SID).
