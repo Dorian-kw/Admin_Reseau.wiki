@@ -3,7 +3,7 @@ Rogier Noah, KWIZERA Dorian, Emmanuel Narsici, NZEYIMANA Akbar)
 
 
 ## 1. Architecture and Network Prerequisites
-Before starting the Active Directory configuration, we set up two virtual machines. To ensure connectivity without an intermediate router, we placed both machines on the same network segment (**VLAN 60**) using the bridge `vmbr0` (or `vmNet`).
+Before starting the Active Directory configuration, we set up two virtual machines. To ensure connectivity without an intermediate router, we placed both machines on the same network segment (**VLAN 60**) using the bridge `vmbr0`.
 
 * **Server (DC):**
     * **Name:** `AD-Server`
