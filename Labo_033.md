@@ -24,7 +24,7 @@ Nous avons installé les rôles **AD DS** (Active Directory Domain Services) et 
 2.  Définition du mot de passe DSRM.
 3.  Vérification post-installation via la commande : `dcdiag`.
 
-![alt](<img width="1147" height="715" alt="image" src="https://github.com/user-attachments/assets/3814f43f-f770-45df-aa2f-9e80d15621f0" />)
+![Capture d’écran 2026-01-12 181212](https://github.com/user-attachments/assets/c39ea45a-aa5d-4ce2-bfe4-ce0ac9da87e8)
 
 ---
 
