@@ -3,6 +3,12 @@
 This report documents the technical interventions performed on the monitoring server. While the system-level infrastructure has been upgraded and stabilized, the application remains non-functional at this stage.
 
 ---
+## 0. Initial Environment Setup
+The project started with the deployment of a dedicated virtualized environment to host the monitoring solution.
+* **Platform:** Proxmox Virtual Environment.
+* **Operating System:** Installation of a Linux distribution (Ubuntu Server).
+* **Network Configuration:** Assignment of a static IP address (172.31.80.92) and SSH access configuration for remote management.
+* **Initial Stack:** Deployment of the LAMP stack (Linux, Apache, MariaDB, PHP) as the foundation for LibreNMS.
 
 ## 1. Critical PHP Environment Upgrade
 The project began with a major correction of the software stack, as the default versions were incompatible with LibreNMS requirements.
