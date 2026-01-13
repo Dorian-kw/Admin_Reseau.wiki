@@ -63,6 +63,7 @@ A Proxmox cluster relies on three main components:
 
 
 ```
+<img width="2865" height="2132" alt="schemaMigration-1" src="https://github.com/user-attachments/assets/02b5dc11-0aee-410c-953b-8255419dd1ca" />
 
 ---
 
