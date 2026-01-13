@@ -34,3 +34,4 @@ As of the current state of the TP:
 
 ## 5. Conclusion
 The deployment is not finalized. The work performed stabilized the System layers (OS, PHP, Permissions), but the Application layer (LibreNMS) requires a complete re-installation of the source files in the /html directory to resolve the routing deadlock.
+<img width="2557" height="897" alt="last" src="https://github.com/user-attachments/assets/85c93da1-5b28-4cf2-b714-f1c7026cc890" />
