@@ -1,36 +1,36 @@
-# TP05 : Rapport de diagnostic et d'installation LibreNMS
+# TP05: LibreNMS Infrastructure Installation and Diagnostic Report
 
-Ce rapport documente les interventions techniques réalisées sur le serveur de supervision. Bien que l'infrastructure système ait été mise à niveau, l'application reste non fonctionnelle à ce jour.
-
----
-
-## 1. Mise à jour critique de l'environnement PHP
-Le projet a débuté par une correction majeure de la pile logicielle, les versions par défaut ne permettant pas l'exécution de LibreNMS.
-* **Migration :** Passage forcé de PHP 8.1 vers **PHP 8.3**.
-* **Configuration Apache :** Activation du module `mpm_prefork` et bascule des modules PHP.
-* **Résultat :** Le moteur PHP est désormais fonctionnel et interprété par le serveur, mais l'application rejette encore les requêtes.
-
-## 2. Tentatives de résolution des erreurs de permissions
-Le serveur a été bloqué de manière persistante par des erreurs `Permission Denied` et le message d'erreur général `Whoops, something went wrong`.
-
-### Actions effectuées :
-* **Modification des propriétaires :** Tentatives de transfert de propriété entre `librenms` et `www-data` pour satisfaire les exigences du serveur Web.
-* **Ouverture des droits :** Application de droits récursifs (chmod 777) sur les répertoires `storage`, `logs` et `bootstrap/cache`.
-* **Constat :** Malgré ces actions, le verrou "Whoops" persiste au niveau applicatif, indiquant un conflit profond entre la configuration du framework et les droits d'écriture réels sur le disque.
-
-## 3. Initialisation forcée via Artisan (CLI)
-L'utilisation de l'outil `artisan` a permis de valider certains composants malgré l'échec de l'interface Web :
-* **APP_KEY :** La clé de sécurité a été générée avec succès dans le fichier `.env`.
-* **Maintenance :** Les commandes `config:clear` et `route:clear` s'exécutent désormais sans erreur dans le terminal.
-* **Échec :** Bien que les commandes CLI soient "OK", elles ne se répercutent pas sur l'affichage navigateur qui reste bloqué en erreur 403/404.
-
-## 4. État technique actuel (Bloqué)
-À l'heure actuelle, le TP est dans l'état suivant :
-* **Infrastructure :** Apache, MariaDB et PHP 8.3 sont **opérationnels**.
-* **Application :** **Échec de l'affichage.** L'erreur 403 persiste.
-* **Diagnostic final :** Le problème est localisé dans le répertoire `/opt/librenms/html`. L'absence ou la corruption des fichiers d'index d'origine, combinée à un défaut de routage interne du framework, empêche le lancement de l'assistant d'installation.
+This report documents the technical interventions performed on the monitoring server. While the system-level infrastructure has been upgraded and stabilized, the application remains non-functional at this stage.
 
 ---
 
-## Conclusion pour l'examen
-Le déploiement n'est pas finalisé. Le travail réalisé a permis de stabiliser la couche **Système** (OS/PHP/Permissions), mais la couche **Applicative** (LibreNMS) nécessite une réinstallation complète des fichiers sources du répertoire `/html` pour lever le défaut de routage.
+## 1. Critical PHP Environment Upgrade
+The project began with a major correction of the software stack, as the default versions were incompatible with LibreNMS requirements.
+* **Migration:** Forced upgrade from PHP 8.1 to PHP 8.3.
+* **Apache Configuration:** Activation of the mpm_prefork module and switching of PHP modules.
+* **Result:** The PHP engine is now functional and correctly interpreted by the server, although the application still rejects requests.
+
+## 2. Permission and Access Rights Troubleshooting
+The server was persistently blocked by "Permission Denied" errors and the general "Whoops, something went wrong" error message.
+
+### Actions performed:
+* **Ownership Modification:** Multiple attempts to transfer ownership between the 'librenms' and 'www-data' users to satisfy web server requirements.
+* **Permission Overrides:** Application of recursive rights (chmod 777) on vital directories: storage, logs, and bootstrap/cache.
+* **Current Status:** Despite these actions, the "Whoops" lock persists at the application level, indicating a deep conflict between the framework configuration and the physical write permissions on the disk.
+
+## 3. Application Framework Initialization (Artisan CLI)
+The Artisan command-line interface was used to validate backend components despite the web interface failure:
+* **APP_KEY:** The security key was successfully generated and saved into the .env file.
+* **Maintenance Commands:** The config:clear and route:clear commands now execute without errors in the terminal.
+* **Outcome:** While CLI operations are successful, they do not resolve the browser-side display, which remains stuck on 403 Forbidden or 404 Not Found errors.
+
+## 4. Current Technical Blockage
+As of the current state of the TP:
+* **Infrastructure:** Apache, MariaDB, and PHP 8.3 are operational.
+* **Application:** Display failure. The 403 Forbidden error persists.
+* **Final Diagnostic:** The issue is localized within the /opt/librenms/html directory. The absence or corruption of the original index files, combined with an internal framework routing failure, prevents the installation wizard from launching.
+
+---
+
+## 5. Conclusion
+The deployment is not finalized. The work performed stabilized the System layers (OS, PHP, Permissions), but the Application layer (LibreNMS) requires a complete re-installation of the source files in the /html directory to resolve the routing deadlock.
